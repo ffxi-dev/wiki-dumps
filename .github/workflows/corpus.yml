@@ -24,11 +24,11 @@ jobs:
       matrix:
         include:
           # BG Wiki sits behind a Cloudflare challenge that blocks datacenter
-          # IPs, so this one runs on lsb-scrape, a runner on lsb, a residential
+          # IPs, so this one runs on ffxi-k8s-scrape, a runner on the owner's home-lab cluster, a residential
           # connection, in a group only this workflow on main can use (vault's
           # infra/wiki-dumps.tf). The other two are fine on GitHub's.
           - source: bg
-            runner: lsb-scrape
+            runner: ffxi-k8s-scrape
             cmd: python scrape_mediawiki.py bg --out-dir dist
           - source: ffxiclopedia
             runner: ubuntu-latest
